@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytical Chemistry Module 7 Reviewer</title>
+    
+    <!-- MathJax for LaTeX Rendering -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <style>
+        :root {
+            /* Theme: Clean White and Vibrant Green (Strictly NO BLACK) */
+            --primary: #16a34a; /* Green 600 */
+            --dark-primary: #15803d; /* Green 700 */
+            --accent: #22c55e; /* Green 500 */
+            
+            --bg-gradient-1: #ffffff; /* Pure White */
+            --bg-gradient-2: #f0fdf4; /* Lightest Green / White tint */
+            
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(22, 163, 74, 0.2);
+            
+            /* Text colors use very dark green instead of black */
+            --text-main: #064e3b; /* Darkest Green */
+            --text-secondary: #14532d; /* Dark Green */
+            
+            --correct-bg: #dcfce7; /* Soft Green for UI clarity */
+            --correct-text: #15803d;
+            --wrong-bg: #fee2e2; /* Soft red for wrong action */
+            --wrong-text: #b91c1c;
+            
+            /* Shadows use green tint instead of black */
+            --shadow: 0 10px 30px rgba(22, 163, 74, 0.15);
+            --option-bg: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--bg-gradient-1) 0%, var(--bg-gradient-2) 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            color: var(--text-main);
+            overflow: hidden;
+        }
+
+        .container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border-radius: 24px;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 1000px;
+            height: 92vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        /* HEADER */
+        header {
+            padding: 20px 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: 2px solid rgba(22, 163, 74, 0.15);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .home-icon-btn {
+            background: rgba(22, 163, 74, 0.1);
+            border: 1px solid var(--glass-border);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: none; 
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: var(--primary);
+            font-size: 1.5rem;
+            transition: all 0.2s;
+        }
+
+        .home-icon-btn:hover {
+            background: var(--primary);
+            color: #ffffff;
+            transform: scale(1.05);
+        }
+
+        .header-titles h1 {
+            font-size: 1.8rem;
+            color: var(--dark-primary);
+            font-weight: 800;
+            margin-bottom: 4px;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+        }
+
+        .header-titles p {
+            color: var(--accent);
+            font-size: 0.95rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stats-badge {
+            background: linear-gradient(135deg, var(--primary), var(--dark-primary));
+            color: #ffffff;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            box-shadow: 0 4px 10px rgba(22, 163, 74, 0.3);
+            display: none;
+        }
+
+        /* MAIN CONTENT AREA */
+        main {
+            flex: 1;
+            overflow-y: auto;
+            position: relative;
+            scroll-behavior: smooth;
+            padding: 10px 0;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: rgba(22, 163, 74, 0.05); }
+        ::-webkit-scrollbar-thumb { 
+            background: var(--primary); 
+            border-radius: 10px; 
+        }
+        ::-webkit-scrollbar-thumb:hover { background-color: var(--dark-primary); }
+
+        /* VIEWS */
+        .section {
+            display: none;
+            padding: 25px 40px;
+            opacity: 0;
+            animation: fadeIn 0.4s forwards;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* MENU GRIDS */
+        .menu-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--dark-primary);
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .menu-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .card {
+            background: #ffffff;
+            padding: 35px 25px;
+            border-radius: 20px;
+            border: 2px solid rgba(22, 163, 74, 0.15);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(22, 163, 74, 0.05);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(22, 163, 74, 0.15);
+            border-color: var(--primary);
+            background: #f0fdf4;
+        }
+
+        .card-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-top: 0;
+            margin-bottom: 15px;
+            color: var(--dark-primary);
+        }
+
+        .card p {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        /* BUTTONS */
+        .btn {
+            background: linear-gradient(135deg, var(--primary), var(--dark-primary));
+            color: #ffffff;
+            border: none;
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.3);
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(22, 163, 74, 0.4);
+            filter: brightness(1.1);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--dark-primary);
+            border: 2px solid var(--primary);
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-bottom: 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-outline:hover {
+            background: rgba(22, 163, 74, 0.05);
+            border-color: var(--dark-primary);
+            transform: translateX(-4px);
+        }
+
+        /* QUIZ ONE-BY-ONE UI */
+        .progress-container {
+            width: 100%;
+            height: 12px;
+            background: #dcfce7;
+            border-radius: 6px;
+            margin-bottom: 30px;
+            overflow: hidden;
+            border: 1px solid rgba(22, 163, 74, 0.1);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        .question-box {
+            font-size: 1.35rem;
+            font-weight: 600;
+            line-height: 1.5;
+            margin-bottom: 30px;
+            color: var(--text-main);
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.05);
+        }
+
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .option {
+            background: var(--option-bg);
+            border: 2px solid rgba(22, 163, 74, 0.15);
+            padding: 20px 25px;
+            border-radius: 16px;
+            font-size: 1.15rem;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            line-height: 1.4;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+        }
+
+        .option:hover:not(.disabled) {
+            border-color: var(--accent);
+            background: #f0fdf4;
+            transform: translateX(4px);
+        }
+
+        .option.selected:not(.disabled) {
+            border-color: var(--primary);
+            background: #dcfce7;
+        }
+
+        .option.correct {
+            background: var(--correct-bg);
+            border-color: var(--correct-text);
+            color: var(--text-main);
+        }
+
+        .option.wrong {
+            background: var(--wrong-bg);
+            border-color: var(--wrong-text);
+            color: var(--text-main);
+        }
+
+        .option.disabled {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .option input {
+            margin-right: 18px;
+            transform: scale(1.4);
+            accent-color: var(--primary);
+            flex-shrink: 0;
+            cursor: pointer;
+        }
+
+        .footer {
+            margin-top: auto;
+            padding-top: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 75px;
+            border-top: 1px solid rgba(22, 163, 74, 0.1);
+        }
+
+        .feedback {
+            padding: 15px 20px;
+            border-radius: 12px;
+            display: none;
+            font-size: 1.1rem;
+            flex: 1;
+            margin-right: 20px;
+            line-height: 1.5;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .feedback.correct {
+            display: block;
+            background-color: var(--correct-bg);
+            border: 2px solid var(--correct-text);
+        }
+
+        .feedback.incorrect {
+            display: block;
+            background-color: var(--wrong-bg);
+            border: 2px solid var(--wrong-text);
+        }
+
+        .explanation {
+            display: block;
+            margin-top: 10px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: rgba(255,255,255,0.8);
+            padding: 10px 15px;
+            border-radius: 8px;
+            border-left: 4px solid var(--primary);
+        }
+
+        /* IDENTIFICATION STYLES */
+        .ident-input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .ident-input-group input {
+            width: 100%;
+            padding: 22px 25px;
+            border: 2px solid rgba(22, 163, 74, 0.2);
+            border-radius: 16px;
+            font-size: 1.25rem;
+            background: #ffffff;
+            transition: all 0.3s;
+            color: var(--text-main);
+            box-shadow: inset 0 2px 4px rgba(22, 163, 74, 0.05);
+        }
+
+        .ident-input-group input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.2);
+            background: #ffffff;
+        }
+
+        .ident-answer {
+            display: none;
+            color: var(--dark-primary);
+            font-weight: 700;
+            background: #dcfce7;
+            padding: 25px;
+            border-radius: 16px;
+            margin-top: 25px;
+            border: 2px solid var(--accent);
+            font-size: 1.3rem;
+            text-align: center;
+            animation: fadeIn 0.3s;
+            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.1);
+        }
+
+        .self-grade-container {
+            display: none;
+            margin-top: 30px;
+            text-align: center;
+            animation: fadeIn 0.3s;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.05);
+        }
+
+        .self-grade-container p {
+            font-weight: 800;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            color: var(--dark-primary);
+        }
+
+        .grade-btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .grade-btn {
+            padding: 14px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s;
+            color: #ffffff;
+        }
+
+        .grade-btn.yes {
+            background-color: #16a34a; /* Green for positive action */
+            box-shadow: 0 4px 15px rgba(22, 163, 74, 0.3);
+        }
+
+        .grade-btn.no {
+            background-color: #dc2626; /* Red for negative action */
+            box-shadow: 0 4px 15px rgba(220, 38, 38, 0.3);
+        }
+
+        .grade-btn:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.1);
+        }
+
+        /* RESULTS UI */
+        .results-container {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 10px solid var(--primary);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(22, 163, 74, 0.2);
+        }
+
+        .score-val {
+            font-size: 4.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--text-secondary);
+            margin-top: 5px;
+            font-weight: 800;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .container {
+                height: 100vh;
+                border-radius: 0;
+                border: none;
+            }
+            header {
+                padding: 15px 20px;
+            }
+            .section { padding: 25px 20px; }
+            .header-titles h1 { font-size: 1.5rem; }
+            .header-titles p { font-size: 0.85rem; }
+            .question-box { font-size: 1.15rem; padding: 20px; }
+            .option { font-size: 1.05rem; padding: 15px 20px; }
+            .footer { flex-direction: column; align-items: stretch; gap: 15px; border-top: none; padding-top: 10px; }
+            .feedback { margin-right: 0; }
+            .btn { width: 100%; }
+            .grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <button id="home-icon-btn" class="home-icon-btn" onclick="goBackToMenu()" title="Back to Main Menu">⌂</button>
+                <div class="header-titles">
+                    <h1>Analytical Chemistry</h1>
+                    <p>Module 7 Reviewer</p>
+                </div>
+            </div>
+            <div id="live-score" class="stats-badge">Score: 0 / 0</div>
+        </header>
+
+        <main id="main-content">
+            <!-- MAIN MENU -->
+            <section id="main-menu" class="section active">
+                <div class="menu-header">
+                    <h2 class="menu-title">Select a Reviewer Part</h2>
+                    <p class="menu-subtitle">Module 7: Complexation and Precipitation Reactions.</p>
+                </div>
+                <div class="grid">
+                    <div class="card" onclick="startTFQuiz()">
+                        <div class="card-icon">✅❌</div>
+                        <h3>True or False</h3>
+                        <p>50 Items - Validate statements regarding Titrimetry. Explanations provided for false statements.</p>
+                    </div>
+                    <div class="card" onclick="startMcqQuiz()">
+                        <div class="card-icon">📚</div>
+                        <h3>Multiple Choice</h3>
+                        <p>70 Items - Test your understanding of argentometric and complexometric methods.</p>
+                    </div>
+                    <div class="card" onclick="startIdentQuiz()">
+                        <div class="card-icon">📝</div>
+                        <h3>Identification</h3>
+                        <p>70 Items - Identify exact terminologies for indicators, standards, and reactions.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TRUE OR FALSE QUIZ -->
+            <section id="tf-quiz" class="section">
+                <button class="btn-outline" onclick="goBackToMenu()">← Back to Menu</button>
+                <div class="progress-container">
+                    <div id="tf-progress-fill" class="progress-bar"></div>
+                </div>
+                <div id="tf-question-text" class="question-box">Loading...</div>
+                <div id="tf-options" class="options-grid"></div>
+                <div class="footer">
+                    <div id="tf-feedback" class="feedback"></div>
+                    <button id="tf-action-btn" class="btn" style="align-self: flex-end;">Next Question ➜</button>
+                </div>
+            </section>
+
+            <!-- MCQ QUIZ -->
+            <section id="mcq-quiz" class="section">
+                <button class="btn-outline" onclick="goBackToMenu()">← Back to Menu</button>
+                <div class="progress-container">
+                    <div id="mcq-progress-fill" class="progress-bar"></div>
+                </div>
+                <div id="mcq-question-text" class="question-box">Loading...</div>
+                <div id="mcq-options" class="options-grid"></div>
+                <div class="footer">
+                    <div id="mcq-feedback" class="feedback"></div>
+                    <button id="mcq-action-btn" class="btn" style="align-self: flex-end;">Next Question ➜</button>
+                </div>
+            </section>
+
+            <!-- IDENTIFICATION QUIZ -->
+            <section id="ident-quiz" class="section">
+                <button class="btn-outline" onclick="goBackToMenu()">← Back to Menu</button>
+                <div class="progress-container">
+                    <div id="ident-progress-fill" class="progress-bar"></div>
+                </div>
+                <div id="ident-question-text" class="question-box">Loading...</div>
+                <div class="ident-input-group">
+                    <input type="text" id="ident-input" placeholder="Type your answer here..." autocomplete="off">
+                </div>
+                
+                <div id="ident-answer" class="ident-answer"></div>
+
+                <div id="self-grade-container" class="self-grade-container">
+                    <p>Did you get it right?</p>
+                    <div class="grade-btn-group">
+                        <button class="grade-btn yes" id="btn-yes" onclick="handleIdentSelfGrade(true)">Yes (+1 Point)</button>
+                        <button class="grade-btn no" id="btn-no" onclick="handleIdentSelfGrade(false)">No</button>
+                    </div>
+                </div>
+
+                <div class="footer">
+                    <div style="flex:1"></div>
+                    <button id="ident-action-btn" class="btn" style="display:block;">Reveal Answer</button>
+                </div>
+            </section>
+
+            <!-- RESULTS -->
+            <section id="results-view" class="section">
+                <div class="results-container">
+                    <h2 style="margin-bottom: 20px; font-size: 2.5rem; border: none; color: var(--dark-primary);">Quiz Complete!</h2>
+                    <div class="score-circle">
+                        <span id="final-score" class="score-val">0</span>
+                        <span class="score-label">POINTS</span>
+                    </div>
+                    <p id="result-msg" style="margin-bottom: 30px; font-size: 1.3rem; color: var(--text-secondary); font-weight: 700;">Well done!</p>
+                    <button class="btn" style="display:inline-block;" onclick="goBackToMenu()">Back to Main Menu</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // --- DATA DICTIONARIES ---
+
+        // TRUE OR FALSE DATA (50 Items)
+        // Correct answers: 0 for True, 1 for False. 
+        const tfData = [
+            { q: "Precipitation titrations are based on reactions that yield ionic compounds of limited solubility.", a: 0 },
+            { q: "The most widely used and most important precipitating reagent for the determination of halides is potassium chromate.", a: 1, exp: "It is silver nitrate \\((AgNO_{3})\\)." },
+            { q: "Titration methods that utilize silver nitrate as the precipitating reagent are also referred to as argentometric methods.", a: 0 },
+            { q: "A titration curve for an argentometric method usually consists of a plot of pH versus the volume of the silver reagent added.", a: 1, exp: "It consists of a plot of pAg versus the volume." },
+            { q: "Potentiometric end points are obtained by measuring the potential between a silver electrode and a reference electrode.", a: 0 },
+            { q: "Amperometric end points are obtained by measuring and plotting the current generated between a pair of silver microelectrodes.", a: 0 },
+            { q: "Chemical indicators produce a color change or occasionally the appearance or disappearance of turbidity in the solution being titrated.", a: 0 },
+            { q: "The Volhard Method utilizes the chromate ion as its specific chemical indicator.", a: 1, exp: "It utilizes the Iron (III) ion / \\(Fe^{3+}\\)." },
+            { q: "The Mohr Method utilizes the chromate ion as its specific chemical indicator.", a: 0 },
+            { q: "The Fajans Method utilizes adsorption indicators to signal the end point of the titration.", a: 0 },
+            { q: "The Volhard Method is performed only in an alkaline medium to prevent the precipitation of iron hydroxides.", a: 1, exp: "It is performed in an acidic medium." },
+            { q: "The color at the end point of the Volhard Method is a brick red color.", a: 0 },
+            { q: "In the first step of the Volhard Method, the chloride solution is treated with an excess of standard silver nitrate to form an \\(AgCl_{(s)}\\) precipitate.", a: 0 },
+            { q: "In the Volhard Method, nitrobenzene is added to form an oily layer on the surface of the AgCl precipitate to prevent its reaction with thiocyanate.", a: 0 },
+            { q: "The residual silver nitrate in the Volhard Method is determined by back-titration with a standard chloride solution.", a: 1, exp: "It is back-titrated with a standard thiocyanate / SCN⁻ solution." },
+            { q: "The formula for the colored complex formed at the end point of the Volhard Method is \\([Fe(SCN)]^{2+}\\).", a: 0 },
+            { q: "The Mohr Method is primarily used to determine chloride in highly acidic solutions.", a: 1, exp: "It is used in neutral or slightly alkaline solutions." },
+            { q: "Before the addition of any silver nitrate in the Mohr Method, the chromate indicator gives the clear solution a lemon-yellow color.", a: 0 },
+            { q: "At the endpoint of the Mohr Method, the slightest excess of \\(Ag^{+}\\) precipitates with the indicator to form silver chromate \\((Ag_{2}CrO_{4})\\).", a: 0 },
+            { q: "The formation of silver chromate at the end point of the Mohr Method appears as a red-brown coloration.", a: 0 },
+            { q: "The Mohr method should be carried out under conditions of pH 6.5-9.0.", a: 0 },
+            { q: "If the Mohr Method is performed at a pH greater than 10, the precipitation of silver hydroxide \\((AgOH_{(s)})\\) can occur.", a: 0 },
+            { q: "An adsorption indicator is an organic compound that tends to be adsorbed onto or desorbed from the surface of the solid in a precipitation titration.", a: 0 },
+            { q: "Fluorescein is a specific adsorption indicator that partially dissociates into hydronium ions and negatively charged yellow-green ions.", a: 0 },
+            { q: "In the Fajans Method, fluorescein reacts with excess \\(Ag^{+}\\) ions to produce an intensely red surface.", a: 0 },
+            { q: "During the early stages of a Fajans titration, the AgCl colloids are positively charged because of the surface adsorption of excess silver ions.", a: 1, exp: "They are negatively charged because of the surface adsorption of excess chloride ions." },
+            { q: "Beyond the equivalence point in the Fajans Method, the net result is the appearance of the red color of silver fluoresceinate in the surface layer surrounding the solid.", a: 0 },
+            { q: "Dextrin is added during the Fajans Method to rapidly accelerate the coagulation of the colloids.", a: 1, exp: "It is added to retard coagulation." },
+            { q: "During a Fajans titration, light must be avoided because the Ag-dye complex is light-sensitive and decomposes.", a: 0 },
+            { q: "In a precipitation titration, the change in pAg at the equivalence point becomes greater as the solubility product \\((K_{sp})\\) becomes smaller.", a: 0 },
+            { q: "Most metal ions react with electron-pair donors to form coordination compounds or complexes.", a: 0 },
+            { q: "A ligand is an ion or a molecule that forms a covalent bond with a cation by accepting a pair of electrons.", a: 1, exp: "A ligand donates a pair of electrons." },
+            { q: "The simplest ion that copper forms in an aqueous solution is the typical blue hexaaquacopper(II) ion \\(([Cu(H_{2}O)_{6}]^{2+})\\).", a: 0 },
+            { q: "The coordination number refers to the number of covalent bonds that a cation tends to form with electron donors.", a: 0 },
+            { q: "Unidentate ligands are ligands that have exactly two donor atoms.", a: 1, exp: "They have only one donor atom." },
+            { q: "Bidentate ligands are ligands that have exactly two donor atoms.", a: 0 },
+            { q: "Tridentate ligands are ligands that have exactly three donor atoms.", a: 0 },
+            { q: "Hexadentate ligands are ligands that have exactly six donor atoms.", a: 0 },
+            { q: "Chelating ligands are multidentate ligands that simultaneously coordinate to a metal ion through more than one site.", a: 0 },
+            { q: "A chelate is produced when a metal ion coordinates with two or more donor groups of a single ligand to form a ring-like structure.", a: 0 },
+            { q: "The chelation effect refers to the fact that chelation generally decreases the stability of the complex.", a: 1, exp: "Chelation increases the stability of the complex." },
+            { q: "Titrations based on complex formation are sometimes called complexometric titrations.", a: 0 },
+            { q: "Equilibrium constants for complex formation reactions are generally written as formation constants and designated by the symbol \\(\\beta_{n}\\).", a: 0 },
+            { q: "EDTA is the most widely used complexometric titrant and is classified as a hexadentate ligand.", a: 0 },
+            { q: "Solutions of EDTA combine with metal ions in a 2:1 ratio regardless of the charge on the cation.", a: 1, exp: "They combine in a 1:1 ratio." },
+            { q: "Indicators for EDTA titrations are organic dyes that form colored chelates with metal ions.", a: 0 },
+            { q: "For Eriochrome Black T, the blue form of the species \\((HIn^{2-})\\) predominates in the absence of a metal ion at a pH of 7 or above.", a: 0 },
+            { q: "The metal complexes of Eriochrome Black T are generally blue, and the solution turns red with the first slight excess of EDTA.", a: 1, exp: "The metal complexes are red, and the solution turns blue with the first slight excess of EDTA." },
+            { q: "Water hardness is currently expressed in terms of the concentration of calcium carbonate \\((CaCO_{3})\\) that is equivalent to the total concentration of all the multivalent cations in the sample.", a: 0 },
+            { q: "In water hardness titrations, a small concentration of the magnesium-EDTA chelate is often incorporated to ensure sufficient magnesium ions are present for satisfactory indicator action with Calmagite.", a: 0 }
+        ];
+
+        // MULTIPLE CHOICE DATA (70 Items)
+        const mcqData = [
+            { q: "What type of titrations are based on reactions that yield ionic compounds of limited solubility?", o: ["Complexation Titrations", "Acid-Base Titrations", "Precipitation Titrations", "Redox Titrations"], a: 2 },
+            { q: "Which of the following is the most widely used and most important precipitating reagent for the determination of halides?", o: ["Potassium chromate", "Silver nitrate", "Sodium chloride", "Ferric alum"], a: 1 },
+            { q: "Titration methods that utilize silver nitrate as the precipitating reagent are also referred to as what?", o: ["Argentometric methods", "Chelometric methods", "Alkalimetric methods", "Gravimetric methods"], a: 0 },
+            { q: "The titration curve for argentometric methods usually consists of a plot of the volume of silver nitrate added versus what value?", o: ["pH", "pAg", "pCl", "pOH"], a: 1 },
+            { q: "Which type of end point in argentometric titrations is obtained by measuring the potential between a silver electrode and a reference electrode?", o: ["Amperometric", "Potentiometric", "Chemical", "Colorimetric"], a: 1 },
+            { q: "Which type of end point is obtained by measuring and plotting the current generated between a pair of silver microelectrodes?", o: ["Potentiometric", "Chemical", "Amperometric", "Spectrophotometric"], a: 2 },
+            { q: "What type of indicators produce a color change or the appearance/disappearance of turbidity in the solution being titrated?", o: ["Adsorption indicators", "Reference indicators", "Physical indicators", "Chemical indicators"], a: 3 },
+            { q: "What is the specific chemical indicator used in the Volhard Method?", o: ["Chromate ion", "Fluorescein", "Iron (III) ion", "Eriochrome Black T"], a: 2 },
+            { q: "What is the specific chemical indicator used in the Mohr Method?", o: ["Chromate ion", "Iron (III) ion", "Fluorescein", "Dextrin"], a: 0 },
+            { q: "What specific type of indicators are used in the Fajans Method?", o: ["Acid-base indicators", "Adsorption indicators", "Redox indicators", "Potentiometric indicators"], a: 1 },
+            { q: "To prevent the precipitation of iron hydroxides, the Volhard Method is performed only in which specific medium?", o: ["Neutral medium", "Alkaline medium", "Acidic medium", "Organic medium"], a: 2 },
+            { q: "What is the color of the solution at the end point of the Volhard Method?", o: ["Lemon-yellow", "Brick red", "Intensely red", "Blue"], a: 1 },
+            { q: "In the first step of the Volhard Method, the chloride solution is treated with an excess of standard silver nitrate to form which specific precipitate?", o: ["AgSCN(s)", "Ag2CrO4(s)", "AgOH(s)", "AgCl(s)"], a: 3 },
+            { q: "In the Volhard Method, what substance can be added to form an oily layer on the surface of the AgCl precipitate to prevent it from reacting with thiocyanate?", o: ["Fluorescein", "Dextrin", "Nitrobenzene", "Benzene"], a: 2 },
+            { q: "What standard solution is used to back-titrate the residual silver nitrate in the Volhard Method?", o: ["Chloride", "Thiocyanate", "Chromate", "EDTA"], a: 1 },
+            { q: "Which of the following is the colored complex formed at the end point of the Volhard Method?", o: ["AgSCN", "\\([Fe(SCN)]^{2+}\\)", "\\(Ag_2CrO_4\\)", "\\([Cu(H_2O)_6]^{2+}\\)"], a: 1 },
+            { q: "Which argentometric method is used to determine chloride in neutral or slightly alkaline solutions?", o: ["Fajans Method", "Volhard Method", "Mohr Method", "EDTA Titration"], a: 2 },
+            { q: "Before the addition of any silver nitrate in the Mohr Method, the chromate indicator gives the clear solution what specific color?", o: ["Lemon-yellow", "Red-brown", "Blue", "Colorless"], a: 0 },
+            { q: "At the endpoint of the Mohr Method, the slightest excess of \\(Ag^{+}\\) precipitates with the indicator to form which compound?", o: ["Silver chloride", "Silver thiocyanate", "Silver chromate", "Silver hydroxide"], a: 2 },
+            { q: "The formation of silver chromate at the end point of the Mohr Method appears as what specific color?", o: ["Lemon-yellow", "Brick red", "Intensely pink", "Red-brown"], a: 3 },
+            { q: "The Mohr method should be carried out strictly under which pH range?", o: ["pH 1.0-3.0", "pH 4.0-6.0", "pH 6.5-9.0", "pH 10.0-12.0"], a: 2 },
+            { q: "If the Mohr Method is carried out at a pH greater than 10, what unwanted precipitate forms?", o: ["Silver chloride", "Silver hydroxide", "Silver chromate", "Iron hydroxide"], a: 1 },
+            { q: "What do you call an organic compound that tends to be adsorbed onto or desorbed from the surface of the solid in a precipitation titration?", o: ["Chemical indicator", "Metallochromic indicator", "Adsorption indicator", "Universal indicator"], a: 2 },
+            { q: "Which specific argentometric method directly utilizes an adsorption indicator?", o: ["Volhard Method", "Fajans Method", "Mohr Method", "Complexometric Method"], a: 1 },
+            { q: "Which specific adsorption indicator partially dissociates into hydronium ions and negatively charged yellow-green ions?", o: ["Fluorescein", "Calmagite", "Eriochrome Black T", "Ferric alum"], a: 0 },
+            { q: "When fluorescein reacts with excess silver ions (\\(Ag^{+}\\)) at the endpoint, it produces a surface of what specific color?", o: ["Lemon-yellow", "Red-brown", "Intensely red", "Blue"], a: 2 },
+            { q: "During the early stages of the Fajans titration, which particles are negatively charged because of the surface adsorption of excess chloride ions?", o: ["Silver chromate molecules", "Colloidal silver chloride particles", "Fluoresceinate anions", "Hydronium ions"], a: 1 },
+            { q: "Beyond the equivalence point in the Fajans Method, what specific compound gives the red color in the surface layer surrounding the solid?", o: ["Silver chromate", "Silver thiocyanate", "Iron(III) thiocyanate", "Silver fluoresceinate"], a: 3 },
+            { q: "To favor the formation of colloids and retard coagulation in the Fajans Method, which substance is added?", o: ["Nitrobenzene", "Dextrin", "Buffer pH 10", "Ammonia"], a: 1 },
+            { q: "In the Fajans Method, what environmental factor must be avoided because the Ag-dye complex is sensitive to it and decomposes?", o: ["Heat", "Oxygen", "Light", "Pressure"], a: 2 },
+            { q: "Regarding the effects of concentration on titration curves, the change in pAg at the equivalence point becomes greater as the solubility product (\\(K_{sp}\\)) becomes:", o: ["Larger", "Smaller", "Equal to 1", "Zero"], a: 1 },
+            { q: "Most metal ions react with electron-pair donors to form what compounds?", o: ["Ionic lattices", "Covalent polymers", "Coordination compounds", "Simple salts"], a: 2 },
+            { q: "What is an ion or a molecule that forms a covalent bond with a cation or a neutral metal atom by donating a pair of electrons?", o: ["Receptor", "Ligand", "Chelate", "Buffer"], a: 1 },
+            { q: "What is the simplest ion that copper forms in an aqueous solution?", o: ["Hexaaquacopper(II) ion", "Tetraamminecopper(II) ion", "Dicyanocuprate(I) ion", "Copper(II) hydroxide"], a: 0 },
+            { q: "What term refers to the number of covalent bonds that a cation tends to form with electron donors?", o: ["Oxidation state", "Valence number", "Coordination number", "Formation constant"], a: 2 },
+            { q: "Ligands that possess only one donor atom are known as:", o: ["Bidentate ligands", "Unidentate ligands", "Chelating ligands", "Polydentate ligands"], a: 1 },
+            { q: "Ligands that possess exactly two donor atoms are known as:", o: ["Hexadentate ligands", "Unidentate ligands", "Tridentate ligands", "Bidentate ligands"], a: 3 },
+            { q: "Ligands that possess exactly three donor atoms are known as:", o: ["Bidentate ligands", "Tridentate ligands", "Hexadentate ligands", "Chelates"], a: 1 },
+            { q: "Ligands that possess exactly six donor atoms (like EDTA) are known as:", o: ["Bidentate ligands", "Tridentate ligands", "Tetradentate ligands", "Hexadentate ligands"], a: 3 },
+            { q: "Multidentate ligands that simultaneously coordinate to a metal ion through more than one site are specifically called:", o: ["Monodentate ligands", "Unidentate ligands", "Chelating ligands", "Simple ligands"], a: 2 },
+            { q: "Chelating ligands produce a ring-like structure known as a:", o: ["Colloid", "Chelate", "Monomer", "Micelle"], a: 1 },
+            { q: "What is the phenomenon where chelation increases the stability of the complex called?", o: ["The coordination effect", "The chelation effect", "The buffering effect", "The substitution effect"], a: 1 },
+            { q: "What is the IUPAC name for the ligand \\(F^{-}\\)?", o: ["Fluorine", "Fluoride", "Fluoro", "Fluorato"], a: 2 },
+            { q: "What is the IUPAC name for the ligand \\(NH_3\\)?", o: ["Ammonia", "Ammine", "Ammonium", "Amido"], a: 1 },
+            { q: "What is the IUPAC name for the ligand CO?", o: ["Carbonate", "Carboxylate", "Carbonyl", "Cobalt"], a: 2 },
+            { q: "What is the common name of the bidentate ligand with the formula \\(NH_2CH_2CH_2NH_2\\)?", o: ["Diethylenetriamine", "Ethylenediamine", "Tetraethylenepentamine", "Methylamine"], a: 1 },
+            { q: "What is the common name of the hexadentate ligand abbreviated as EDTA?", o: ["Ethylenediaminetetraacetate", "Ethylenediaminetriamine", "Ethane-1,2-diamine", "Diethylenetriaminepentaacetic acid"], a: 0 },
+            { q: "Titrations based on complex formation are commonly called:", o: ["Precipitation titrations", "Complexometric titrations", "Acid-base titrations", "Redox titrations"], a: 1 },
+            { q: "Equilibrium constants for complex formation reactions are generally written and designated by the symbol \\(\\beta_{n}\\). What are these constants called?", o: ["Solubility products", "Dissociation constants", "Formation constants", "Ion-product constants"], a: 2 },
+            { q: "Which specific hexadentate ligand is the most widely used complexometric titrant?", o: ["Ethylenediamine", "Dextrin", "EDTA", "Fluorescein"], a: 2 },
+            { q: "What is the specific combining ratio of EDTA with metal ions, regardless of the charge on the cation?", o: ["1:2 ratio", "2:1 ratio", "1:1 ratio", "1:6 ratio"], a: 2 },
+            { q: "What are organic dyes that form colored chelates with metal ions in a pM range characteristic of the particular cation and dye called?", o: ["Acid-base indicators", "Indicators for EDTA titrations", "Adsorption indicators", "Precipitation indicators"], a: 1 },
+            { q: "What is the typical weak acid metal ion indicator used in the titration of several common cations with EDTA?", o: ["Eriochrome Black T", "Fluorescein", "Potassium chromate", "Phenolphthalein"], a: 0 },
+            { q: "In the absence of a metal ion, what is the color of the Eriochrome Black T species \\((HIn^{2-})\\) at a pH of 7 or above?", o: ["Red", "Orange", "Blue", "Yellow"], a: 2 },
+            { q: "The metal complexes formed with Eriochrome Black T generally exhibit which color?", o: ["Blue", "Red", "Yellow", "Green"], a: 1 },
+            { q: "When titrating with EDTA using Eriochrome Black T, what happens to the color of the solution with the first slight excess of EDTA?", o: ["It turns red", "It turns yellow", "It turns colorless", "It turns blue"], a: 3 },
+            { q: "As pH decreases, what happens to the sharpness of the EDTA titration end point?", o: ["It becomes sharper", "It remains unchanged", "It becomes less sharp", "It exhibits a double break"], a: 2 },
+            { q: "When the pH is raised for an EDTA titration, many cations form precipitates with hydroxide. What is needed to keep the cation in solution when this occurs?", o: ["An adsorption indicator", "An auxiliary complexing agent", "A strong acid", "Dextrin"], a: 1 },
+            { q: "For EDTA titrations, a strongly acidic medium can be tolerated for the titration of ions such as indium(III) and which other specific ion?", o: ["Calcium(II)", "Magnesium(II)", "Iron(III)", "Sodium(I)"], a: 2 },
+            { q: "What concept was historically defined in terms of the capacity of cations in the water to replace sodium or potassium ions in soaps?", o: ["Water salinity", "Water hardness", "Water turbidity", "Water conductivity"], a: 1 },
+            { q: "In natural waters, the concentrations of which two specific metal ions generally far exceed those of any other metal ion?", o: ["Iron and Zinc", "Sodium and Potassium", "Calcium and Magnesium", "Lead and Copper"], a: 2 },
+            { q: "Hardness is currently expressed in terms of the concentration of which specific compound?", o: ["Magnesium sulfate", "Calcium carbonate", "Sodium chloride", "Calcium chloride"], a: 1 },
+            { q: "Hard water is problematic to industry because, upon being heated, it precipitates calcium carbonate which does what?", o: ["Lowers the boiling point of water", "Increases the water's pH drastically", "Dissolves iron pipes", "Clogs boilers and pipes"], a: 3 },
+            { q: "Water hardness is usually determined by an EDTA titration after the sample has been buffered to what specific pH level?", o: ["pH 4", "pH 7", "pH 10", "pH 12"], a: 2 },
+            { q: "Of all the common multivalent cations in typical water samples, which specific cation forms the least stable EDTA complex and is therefore titrated last?", o: ["Calcium", "Magnesium", "Iron", "Zinc"], a: 1 },
+            { q: "Because magnesium is titrated last in a water hardness test, which specific indicator (alongside Eriochrome Black T) can serve as the magnesium-ion indicator?", o: ["Calmagite", "Fluorescein", "Ferric alum", "Chromate"], a: 0 },
+            { q: "To ensure satisfactory indicator action in water-hardness titrations, a small concentration of what specific chelate is often incorporated in the buffer or titrant?", o: ["Calcium-EDTA chelate", "Magnesium-EDTA chelate", "Iron-EDTA chelate", "Zinc-EDTA chelate"], a: 1 },
+            { q: "What is the coordination number of the complex \\([Ag(NH_{3})_{2}]^{+}\\)?", o: ["1", "2", "4", "6"], a: 1 },
+            { q: "What is the coordination number of the complex \\([Cr(H_{2}O)_{6}]^{3+}\\)?", o: ["2", "3", "4", "6"], a: 3 },
+            { q: "What is the IUPAC name for the ligand CN-?", o: ["Cyanate", "Cyanide", "Cyano", "Carbonitride"], a: 2 }
+        ];
+
+        // IDENTIFICATION DATA (70 Items)
+        const identData = [
+            { q: "These are titrations based on reactions that yield ionic compounds of limited solubility.", a: "Precipitation Titrations" },
+            { q: "This is the most widely used and most important precipitating reagent, used for the determination of halides and halide-like ions.", a: "Silver nitrate (\\(AgNO_3\\))" },
+            { q: "Titration methods that utilize silver nitrate as the precipitating reagent are also known by this term.", a: "Argentometric methods" },
+            { q: "The titration curve for argentometric methods usually consists of a plot of the volume of silver nitrate added versus what value?", a: "pAg" },
+            { q: "This type of end point in argentometric titrations is obtained by measuring the potential between a silver electrode and a reference electrode.", a: "Potentiometric" },
+            { q: "This type of end point is obtained by measuring and plotting the current generated between a pair of silver microelectrodes.", a: "Amperometric" },
+            { q: "These indicators produce a color change or occasionally the appearance or disappearance of turbidity in the solution being titrated.", a: "Chemical indicators" },
+            { q: "This is the specific chemical indicator used in the Volhard Method.", a: "Iron (III) ion / \\(Fe^{3+}\\)" },
+            { q: "This is the specific chemical indicator used in the Mohr Method.", a: "Chromate ion / \\(CrO_4^{2-}\\)" },
+            { q: "These specific types of indicators are used in the Fajans Method.", a: "Adsorption indicators" },
+            { q: "The Volhard Method is performed only in this specific medium to prevent the precipitation of iron hydroxides.", a: "Acidic medium (\\(HNO_3\\))" },
+            { q: "What is the color of the solution at the end point of the Volhard Method?", a: "Brick red" },
+            { q: "In the first step of the Volhard Method, the chloride solution is treated with an excess of standard silver nitrate to form this specific precipitate.", a: "\\(AgCl_{(s)}\\)" },
+            { q: "In the Volhard Method, this substance can be added to form an oily layer on the surface of the AgCl precipitate to prevent it from reacting with thiocyanate.", a: "Nitrobenzene" },
+            { q: "What is the standard solution used to back-titrate the residual silver nitrate in the Volhard Method?", a: "Thiocyanate (\\(SCN^-\\))" },
+            { q: "This is the formula of the colored complex formed at the end point of the Volhard Method.", a: "\\([Fe(SCN)]^{2+}\\)" },
+            { q: "This argentometric method is used to determine chloride in neutral or slightly alkaline solutions.", a: "Mohr Method" },
+            { q: "Before the addition of any silver nitrate in the Mohr Method, the chromate indicator gives the clear solution this specific color.", a: "Lemon-yellow" },
+            { q: "At the endpoint of the Mohr Method, the slightest excess of \\(Ag^{+}\\) precipitates with the indicator to form this compound.", a: "Silver chromate (\\(Ag_2CrO_4\\))" },
+            { q: "The formation of silver chromate at the end point of the Mohr Method appears as this specific color.", a: "Red-brown" },
+            { q: "The Mohr method should be carried out under this specific pH range.", a: "pH 6.5 – 9.0" },
+            { q: "If the Mohr Method is carried out at a pH greater than 10, this unwanted precipitate forms.", a: "Silver hydroxide / \\(AgOH_{(s)}\\)" },
+            { q: "This is an organic compound that tends to be adsorbed onto or desorbed from the surface of the solid in a precipitation titration.", a: "Adsorption indicator" },
+            { q: "This specific argentometric method utilizes an adsorption indicator.", a: "Fajans Method" },
+            { q: "This specific adsorption indicator partially dissociates into hydronium ions and negatively charged yellow-green ions.", a: "Fluorescein" },
+            { q: "When fluorescein reacts with excess silver ions (\\(Ag^{+}\\)) it produces a surface of this specific color.", a: "Intensely red" },
+            { q: "During the early stages of the Fajans titration, these specific particles are negatively charged because of the surface adsorption of excess chloride ions.", a: "Colloidal silver chloride particles (AgCl colloids)" },
+            { q: "Beyond the equivalence point in the Fajans Method, the net result is the appearance of the red color of this specific compound in the surface layer surrounding the solid.", a: "Silver fluoresceinate" },
+            { q: "To favor the formation of colloids in the Fajans Method, this substance is added to retard coagulation.", a: "Dextrin" },
+            { q: "In the Fajans Method, this environmental factor must be avoided because the Ag-dye complex is sensitive to it and decomposes.", a: "Light" },
+            { q: "In terms of concentration effects on titration curves, the change in pAg at the equivalence point becomes greater as the solubility product (\\(K_{sp}\\)) becomes what?", a: "Smaller" },
+            { q: "Most metal ions react with electron-pair donors to form these compounds.", a: "Coordination compounds (or complexes)" },
+            { q: "This is an ion or a molecule that forms a covalent bond with a cation or a neutral metal atom by donating a pair of electrons.", a: "Ligand" },
+            { q: "This is the simplest ion that copper forms in an aqueous solution.", a: "Hexaaquacopper(II) ion / \\([Cu(H_2O)_6]^{2+}\\)" },
+            { q: "This refers to the number of covalent bonds that a cation tends to form with electron donors.", a: "Coordination number" },
+            { q: "These are ligands that possess only one donor atom.", a: "Unidentate ligands (or Monodentate ligands)" },
+            { q: "These are ligands that possess two donor atoms.", a: "Bidentate ligands" },
+            { q: "These are ligands that possess three donor atoms.", a: "Tridentate ligands" },
+            { q: "These are ligands that possess six donor atoms.", a: "Hexadentate ligands" },
+            { q: "These are multidentate ligands that simultaneously coordinate to a metal ion through more than one site.", a: "Chelating Ligands" },
+            { q: "Chelating ligands produce a ring-like structure known as this.", a: "Chelate" },
+            { q: "This refers to the phenomenon where chelation increases the stability of the complex.", a: "Chelation effect" },
+            { q: "This is the IUPAC name for the ligand \\(F^{-}\\).", a: "Fluoro" },
+            { q: "This is the IUPAC name for the ligand \\(NH_3\\).", a: "Ammine" },
+            { q: "This is the IUPAC name for the ligand CO.", a: "Carbonyl" },
+            { q: "This is the common name of the bidentate ligand with the formula \\(NH_2CH_2CH_2NH_2\\).", a: "Ethylenediamine" },
+            { q: "This is the common name of the hexadentate ligand abbreviated as EDTA.", a: "Ethylenediaminetetraacetate" },
+            { q: "Titrations based on complex formation are commonly called this.", a: "Complexometric titrations" },
+            { q: "Equilibrium constants for complex formation reactions are generally written and designated by the symbol \\(\\beta_{n}\\). What are these constants called?", a: "Formation constants" },
+            { q: "This specific hexadentate ligand is the most widely used complexometric titrant.", a: "EDTA" },
+            { q: "What is the specific combining ratio of EDTA with metal ions, regardless of the charge on the cation?", a: "1:1 ratio" },
+            { q: "These are organic dyes that form colored chelates with metal ions in a pM range characteristic of the particular cation and dye.", a: "Indicators for EDTA titrations (Metal ion indicators)" },
+            { q: "This is the typical weak acid metal ion indicator used in the titration of several common cations with EDTA.", a: "Eriochrome Black T" },
+            { q: "In the absence of a metal ion, what is the color of the Eriochrome Black T species \\((HIn^{2-})\\) at a pH of 7 or above?", a: "Blue" },
+            { q: "The metal complexes formed with Eriochrome Black T are generally this color.", a: "Red" },
+            { q: "When titrating with EDTA using Eriochrome Black T, what happens to the color of the solution with the first slight excess of EDTA?", a: "It turns blue" },
+            { q: "As pH decreases, what happens to the sharpness of the EDTA titration end point?", a: "It becomes less sharp" },
+            { q: "When the pH is raised for an EDTA titration, many cations form precipitates with hydroxide. What is needed to keep the cation in solution when this problem is encountered?", a: "Auxiliary complexing agent" },
+            { q: "For EDTA titrations, a strongly acidic medium can be tolerated for the titration of ions such as indium(III) and this specific iron ion.", a: "Iron(III)" },
+            { q: "This was historically defined in terms of the capacity of cations in the water to replace sodium or potassium ions in soaps.", a: "Water hardness" },
+            { q: "In natural waters, the concentrations of these two specific metal ions generally far exceed those of any other metal ion.", a: "Calcium and Magnesium" },
+            { q: "Hardness is currently expressed in terms of the concentration of this specific compound.", a: "Calcium carbonate (\\(CaCO_3\\))" },
+            { q: "Hard water is problematic to industries because, upon being heated, it precipitates calcium carbonate which does what to boilers and pipes?", a: "Clogs them" },
+            { q: "Water hardness is usually determined by an EDTA titration after the sample has been buffered to this specific pH level.", a: "pH 10" },
+            { q: "Of all the common multivalent cations in typical water samples, this specific cation forms the least stable EDTA complex.", a: "Magnesium" },
+            { q: "Because magnesium is titrated last in a water hardness test, this specific indicator (alongside Eriochrome Black T) can serve as the magnesium-ion indicator.", a: "Calmagite" },
+            { q: "To ensure satisfactory indicator action in water-hardness titrations, a small concentration of this specific chelate is often incorporated in the buffer or titrant.", a: "Magnesium-EDTA chelate" },
+            { q: "What is the coordination number of the complex \\([Ag(NH_3)_2]^{+}\\)?", a: "2" },
+            { q: "What is the coordination number of the complex \\([Cr(H_2O)_6]^{3+}\\)?", a: "6" },
+            { q: "What is the IUPAC name for the ligand \\(CN^{-}\\)?", a: "Cyano" }
+        ];
+
+        // State Variables
+        let currentMode = null; 
+        let currentDataSet = null; 
+        let questionIndex = 0;
+        let score = 0;
+        let hasAnswered = false;
+
+        function triggerMathJax() {
+            if (window.MathJax && MathJax.typesetPromise) {
+                MathJax.typesetPromise().catch((err) => console.log(err));
+            }
+        }
+
+        // Initialize App
+        function init() {
+            triggerMathJax();
+        }
+        init();
+
+        // Main Navigation
+        function goBackToMenu() {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('main-menu').classList.add('active');
+            
+            document.getElementById('home-icon-btn').style.display = 'none';
+            document.getElementById('live-score').style.display = 'none';
+            document.querySelector('main').scrollTop = 0;
+            currentMode = null;
+        }
+
+        // --- TRUE OR FALSE QUIZ LOGIC ---
+        function startTFQuiz() {
+            currentMode = 'tf';
+            currentDataSet = tfData;
+            questionIndex = 0;
+            score = 0;
+            
+            document.getElementById('home-icon-btn').style.display = 'flex'; 
+            document.getElementById('live-score').style.display = 'block';
+            updateScoreBadge();
+            
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('tf-quiz').classList.add('active');
+            
+            loadTFQuestion();
+        }
+
+        function loadTFQuestion() {
+            hasAnswered = false;
+            const qData = currentDataSet[questionIndex];
+            
+            document.getElementById('tf-feedback').style.display = 'none';
+            document.getElementById('tf-action-btn').style.display = 'none';
+            
+            const percent = (questionIndex / currentDataSet.length) * 100;
+            document.getElementById('tf-progress-fill').style.width = `${percent}%`;
+
+            document.getElementById('tf-question-text').innerHTML = `${questionIndex + 1} / 50. ${qData.q}`;
+
+            const container = document.getElementById('tf-options');
+            container.innerHTML = '';
+
+            const optionsText = ["True", "False"];
+
+            optionsText.forEach((optText, i) => {
+                const label = document.createElement('label');
+                label.className = 'option';
+                
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = `tf-radio`;
+                radio.value = i;
+                
+                radio.onchange = () => {
+                    if(!hasAnswered) {
+                        checkTFAnswer(i, label, qData.a);
+                    }
+                };
+                
+                label.appendChild(radio);
+                const textSpan = document.createElement('span');
+                textSpan.innerHTML = optText;
+                label.appendChild(textSpan);
+                container.appendChild(label);
+            });
+            
+            const actionBtn = document.getElementById('tf-action-btn');
+            actionBtn.innerText = 'Next Question ➜';
+            actionBtn.onclick = () => {
+                if (questionIndex < currentDataSet.length - 1) {
+                    questionIndex++;
+                    loadTFQuestion();
+                } else {
+                    showResults();
+                }
+            };
+            triggerMathJax();
+        }
+
+        function checkTFAnswer(selectedIndex, lbl, correctIndex) {
+            hasAnswered = true;
+            const container = document.getElementById('tf-options');
+            const options = container.querySelectorAll('.option');
+            const qData = currentDataSet[questionIndex];
+            
+            options.forEach(o => {
+                o.classList.add('disabled');
+                o.classList.remove('selected');
+            });
+            
+            const inputs = container.querySelectorAll('input');
+            inputs.forEach(inp => inp.disabled = true);
+
+            const feedbackDiv = document.getElementById('tf-feedback');
+
+            if(selectedIndex === correctIndex) {
+                let feedbackText = "<strong>Correct!</strong>";
+                
+                // Show explanation if the answer was False
+                if (correctIndex === 1 && qData.exp) {
+                    feedbackText += `<div class="explanation">${qData.exp}</div>`;
+                }
+                
+                feedbackDiv.innerHTML = feedbackText;
+                feedbackDiv.className = 'feedback correct';
+                options[selectedIndex].style.borderColor = "var(--primary)";
+                options[selectedIndex].style.background = "var(--correct-bg)";
+                score++;
+                updateScoreBadge();
+            } else {
+                const correctText = correctIndex === 0 ? "True" : "False";
+                let feedbackText = `<strong>Incorrect.</strong> The correct answer is ${correctText}.`;
+                
+                // Show explanation if the correct answer is False
+                if (correctIndex === 1 && qData.exp) {
+                    feedbackText += `<div class="explanation">${qData.exp}</div>`;
+                }
+
+                feedbackDiv.innerHTML = feedbackText;
+                feedbackDiv.className = 'feedback incorrect';
+                options[selectedIndex].style.borderColor = "var(--wrong-text)";
+                options[selectedIndex].style.background = "var(--wrong-bg)";
+                options[correctIndex].style.borderColor = "var(--primary)";
+                options[correctIndex].style.background = "var(--correct-bg)";
+            }
+            
+            document.getElementById('tf-action-btn').style.display = 'block';
+            triggerMathJax();
+        }
+
+        // --- MCQ QUIZ LOGIC ---
+        function startMcqQuiz() {
+            currentMode = 'mcq';
+            currentDataSet = mcqData;
+            questionIndex = 0;
+            score = 0;
+            
+            document.getElementById('home-icon-btn').style.display = 'flex'; 
+            document.getElementById('live-score').style.display = 'block';
+            updateScoreBadge();
+            
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('mcq-quiz').classList.add('active');
+            
+            loadMcqQuestion();
+        }
+
+        function loadMcqQuestion() {
+            hasAnswered = false;
+            const qData = currentDataSet[questionIndex];
+            
+            document.getElementById('mcq-feedback').style.display = 'none';
+            document.getElementById('mcq-action-btn').style.display = 'none';
+            
+            const percent = (questionIndex / currentDataSet.length) * 100;
+            document.getElementById('mcq-progress-fill').style.width = `${percent}%`;
+
+            document.getElementById('mcq-question-text').innerHTML = `${questionIndex + 1} / 70. ${qData.q}`;
+
+            const container = document.getElementById('mcq-options');
+            container.innerHTML = '';
+
+            qData.o.forEach((optText, i) => {
+                const label = document.createElement('label');
+                label.className = 'option';
+                
+                const radio = document.createElement('input');
+                radio.type = 'radio';
+                radio.name = `mcq-radio`;
+                radio.value = i;
+                
+                radio.onchange = () => {
+                    if(!hasAnswered) {
+                        checkMcqAnswer(i, label, qData.a);
+                    }
+                };
+                
+                label.appendChild(radio);
+                const textSpan = document.createElement('span');
+                textSpan.innerHTML = `${String.fromCharCode(65 + i)}. ${optText}`;
+                label.appendChild(textSpan);
+                container.appendChild(label);
+            });
+            
+            const actionBtn = document.getElementById('mcq-action-btn');
+            actionBtn.innerText = 'Next Question ➜';
+            actionBtn.onclick = () => {
+                if (questionIndex < currentDataSet.length - 1) {
+                    questionIndex++;
+                    loadMcqQuestion();
+                } else {
+                    showResults();
+                }
+            };
+            triggerMathJax();
+        }
+
+        function checkMcqAnswer(selectedIndex, lbl, correctIndex) {
+            hasAnswered = true;
+            const container = document.getElementById('mcq-options');
+            const options = container.querySelectorAll('.option');
+            
+            options.forEach(o => {
+                o.classList.add('disabled');
+                o.classList.remove('selected');
+            });
+            
+            const inputs = container.querySelectorAll('input');
+            inputs.forEach(inp => inp.disabled = true);
+
+            const feedbackDiv = document.getElementById('mcq-feedback');
+
+            if(selectedIndex === correctIndex) {
+                feedbackDiv.innerHTML = "<strong>Correct!</strong>";
+                feedbackDiv.className = 'feedback correct';
+                options[selectedIndex].style.borderColor = "var(--correct-text)";
+                options[selectedIndex].style.background = "var(--correct-bg)";
+                score++;
+                updateScoreBadge();
+            } else {
+                feedbackDiv.innerHTML = `<strong>Incorrect.</strong> The correct answer is ${String.fromCharCode(65 + correctIndex)}.`;
+                feedbackDiv.className = 'feedback incorrect';
+                options[selectedIndex].style.borderColor = "var(--wrong-text)";
+                options[selectedIndex].style.background = "var(--wrong-bg)";
+                options[correctIndex].style.borderColor = "var(--correct-text)";
+                options[correctIndex].style.background = "var(--correct-bg)";
+            }
+            
+            document.getElementById('mcq-action-btn').style.display = 'block';
+            triggerMathJax();
+        }
+
+        // --- IDENTIFICATION QUIZ LOGIC ---
+        function startIdentQuiz() {
+            currentMode = 'ident';
+            currentDataSet = identData;
+            questionIndex = 0;
+            score = 0;
+            
+            document.getElementById('home-icon-btn').style.display = 'flex';
+            document.getElementById('live-score').style.display = 'block';
+            updateScoreBadge();
+            
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.getElementById('ident-quiz').classList.add('active');
+            
+            loadIdentQuestion();
+        }
+
+        function loadIdentQuestion() {
+            const qData = currentDataSet[questionIndex];
+            hasAnswered = false; 
+            
+            const percent = (questionIndex / currentDataSet.length) * 100;
+            document.getElementById('ident-progress-fill').style.width = `${percent}%`;
+
+            document.getElementById('ident-question-text').innerHTML = `${questionIndex + 1} / 70. ${qData.q}`;
+            const inputField = document.getElementById('ident-input');
+            inputField.value = '';
+            inputField.disabled = false;
+            
+            document.getElementById('ident-answer').style.display = 'none';
+            document.getElementById('self-grade-container').style.display = 'none';
+            
+            const actionBtn = document.getElementById('ident-action-btn');
+            actionBtn.style.display = 'block';
+            actionBtn.innerText = 'Reveal Answer';
+            
+            setTimeout(() => inputField.focus(), 100);
+
+            actionBtn.onclick = () => {
+                hasAnswered = true;
+                inputField.disabled = true;
+                const ansDiv = document.getElementById('ident-answer');
+                ansDiv.innerHTML = `Correct Answer: <strong>${qData.a}</strong>`;
+                ansDiv.style.display = 'block';
+                
+                document.getElementById('self-grade-container').style.display = 'block';
+                actionBtn.style.display = 'none'; 
+                
+                setTimeout(() => document.getElementById('btn-yes').focus(), 100);
+            };
+
+            triggerMathJax();
+        }
+
+        function handleIdentSelfGrade(isCorrect) {
+            if(isCorrect) {
+                score++;
+                updateScoreBadge();
+            }
+            if (questionIndex < currentDataSet.length - 1) {
+                questionIndex++;
+                loadIdentQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        // --- SHARED UTILS ---
+        function updateScoreBadge() {
+            document.getElementById('live-score').innerText = `Score: ${score} / ${currentDataSet.length}`;
+        }
+
+        function showResults() {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            const resultsView = document.getElementById('results-view');
+            resultsView.classList.add('active');
+            
+            document.getElementById('final-score').innerText = score;
+            
+            if(currentMode === 'tf') document.getElementById('tf-progress-fill').style.width = '100%';
+            if(currentMode === 'mcq') document.getElementById('mcq-progress-fill').style.width = '100%';
+            if(currentMode === 'ident') document.getElementById('ident-progress-fill').style.width = '100%';
+            
+            const total = currentDataSet.length;
+            const percent = (score / total) * 100;
+            
+            let msg = "Keep studying!";
+            if(percent >= 90) msg = "Analytical Master!";
+            else if(percent >= 75) msg = "Great understanding!";
+            else if(percent >= 50) msg = "Good effort!";
+            
+            document.getElementById('result-msg').innerText = `${msg} (${score}/${total})`;
+        }
+
+        // Global Enter key for Laptop navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                if (currentMode === 'tf') {
+                    if (hasAnswered) {
+                        const actionBtn = document.getElementById('tf-action-btn');
+                        if (actionBtn.style.display !== 'none') actionBtn.click();
+                    }
+                } else if (currentMode === 'mcq') {
+                    if (hasAnswered) {
+                        const actionBtn = document.getElementById('mcq-action-btn');
+                        if (actionBtn.style.display !== 'none') actionBtn.click();
+                    }
+                } else if (currentMode === 'ident') {
+                    const actionBtn = document.getElementById('ident-action-btn');
+                    // If haven't revealed yet, reveal it
+                    if (!hasAnswered && actionBtn.style.display !== 'none') {
+                        actionBtn.click();
+                    }
+                }
+            }
+        });
+
+    </script>
+</body>
+</html>
